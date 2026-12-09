@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { MaterialModule } from '../../material.module';
 import { ContextMenuService } from './context-menu.service';
 
 describe('ContextMenuService', () => {
@@ -7,7 +6,7 @@ describe('ContextMenuService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MaterialModule]
+      imports: []
     });
     service = TestBed.inject(ContextMenuService);
   });

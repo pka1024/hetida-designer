@@ -4,10 +4,8 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ErrorVisualDirective } from 'src/app/directives/error-visual.directive';
 import { TransformationType } from 'src/app/enums/transformation-type';
 import { RevisionState } from 'src/app/enums/revision-state';
-import { MaterialModule } from 'src/app/material.module';
 import { WorkflowIODialogComponent } from './workflow-io-dialog.component';
 import { IOType } from 'hetida-flowchart';
-import { NgHetidaFlowchartModule } from 'ng-hetida-flowchart';
 
 describe('WorkflowIODialogComponent', () => {
   let component: WorkflowIODialogComponent;
@@ -18,10 +16,9 @@ describe('WorkflowIODialogComponent', () => {
       imports: [
         FormsModule,
         ReactiveFormsModule,
-        MaterialModule,
-        NgHetidaFlowchartModule
+        WorkflowIODialogComponent,
+        ErrorVisualDirective
       ],
-      declarations: [WorkflowIODialogComponent, ErrorVisualDirective],
       providers: [
         { provide: MatDialogRef, useValue: {} },
         {

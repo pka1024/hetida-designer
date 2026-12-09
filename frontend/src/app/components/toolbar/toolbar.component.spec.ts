@@ -18,14 +18,14 @@ describe('ToolbarComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ToolbarComponent],
       imports: [
         MatIconModule,
         MatDividerModule,
         MatDialogModule,
         StoreModule.forRoot(appReducers),
         MatSnackBarModule,
-        RouterModule.forRoot([])
+        RouterModule.forRoot([]),
+        ToolbarComponent
       ],
       providers: [provideHttpClient(withInterceptorsFromDi())]
     }).compileComponents();

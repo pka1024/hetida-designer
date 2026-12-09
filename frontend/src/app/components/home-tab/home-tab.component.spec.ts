@@ -22,7 +22,12 @@ describe('HomeTabComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [BasicTestModule],
+      imports: [
+        BasicTestModule,
+        HomeTabComponent,
+        ImportTrafosButtonComponent,
+        ImportDialogComponent
+      ],
       providers: [
         provideMockStore(),
         {
@@ -41,11 +46,6 @@ describe('HomeTabComponent', () => {
           provide: MatDialog,
           useValue: mockMatDialog
         }
-      ],
-      declarations: [
-        HomeTabComponent,
-        ImportTrafosButtonComponent,
-        ImportDialogComponent
       ]
     }).compileComponents();
   }));

@@ -4,9 +4,16 @@ import {
   FormArray,
   FormBuilder,
   FormGroup,
-  Validators
+  Validators,
+  ReactiveFormsModule
 } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogRef,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import {
   createReadOnlyConfig,
   FlowchartConfiguration,
@@ -21,6 +28,16 @@ import { UniqueValueValidator } from 'src/app/validation/unique-value-validator'
 import { v4 as UUID } from 'uuid';
 import { ComponentTransformation } from '../../model/transformation';
 import { IO } from 'hd-wiring';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { MatFormField, MatError, MatLabel } from '@angular/material/form-field';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { ErrorVisualDirective } from '../../directives/error-visual.directive';
+import { MatInput } from '@angular/material/input';
+import { MatDivider } from '@angular/material/divider';
+import { NgHetidaFlowchartComponent } from '../../../libs/ng-hetida-flowchart/lib/ng-hetida-flowchart.component';
+import { LowerCasePipe } from '@angular/common';
 
 export interface ComponentIoDialogData {
   componentTransformation: ComponentTransformation;
@@ -33,7 +50,26 @@ export interface ComponentIoDialogData {
   selector: 'hd-component-new-revision-modal',
   templateUrl: 'component-io-dialog.component.html',
   styleUrls: ['component-io-dialog.component.scss'],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    MatButton,
+    ReactiveFormsModule,
+    MatFormField,
+    MatSelect,
+    MatOption,
+    MatError,
+    ErrorVisualDirective,
+    MatInput,
+    MatLabel,
+    MatDivider,
+    NgHetidaFlowchartComponent,
+    MatDialogActions,
+    LowerCasePipe
+  ]
 })
 export class ComponentIODialogComponent implements AfterViewInit {
   componentTransformation: ComponentTransformation;

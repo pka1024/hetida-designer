@@ -1,6 +1,17 @@
 import { Component, EventEmitter, Inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  FormControl,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule
+} from '@angular/forms';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogRef,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import { select, Store } from '@ngrx/store';
 import { BehaviorSubject, combineLatest, Observable } from 'rxjs';
 import { first, map, startWith } from 'rxjs/operators';
@@ -13,12 +24,62 @@ import { Transformation } from '../../model/transformation';
 import { TransformationState } from 'src/app/store/transformation/transformation.state';
 import { UniqueVersionTagValidator } from 'src/app/validation/unique-version-tag-validator';
 import { ConfigService } from '../../service/configuration/config.service';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import {
+  MatFormField,
+  MatLabel,
+  MatHint,
+  MatError
+} from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { ErrorVisualDirective } from '../../directives/error-visual.directive';
+import {
+  MatAutocompleteTrigger,
+  MatAutocomplete
+} from '@angular/material/autocomplete';
+import { MatOption } from '@angular/material/select';
+import { RouterLink } from '@angular/router';
+import { MatDivider } from '@angular/material/divider';
+import { ContainingWorkflowsComponent } from '../containing-workflows/containing-workflows.component';
+import {
+  NgClass,
+  AsyncPipe,
+  LowerCasePipe,
+  TitleCasePipe
+} from '@angular/common';
 
 @Component({
   selector: 'hd-copy-transformation-dialog',
   templateUrl: './copy-transformation-dialog.component.html',
   styleUrls: ['./copy-transformation-dialog.component.scss'],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatHint,
+    MatError,
+    ErrorVisualDirective,
+    MatAutocompleteTrigger,
+    MatAutocomplete,
+    MatOption,
+    RouterLink,
+    MatDivider,
+    ContainingWorkflowsComponent,
+    MatDialogActions,
+    NgClass,
+    MatButton,
+    AsyncPipe,
+    LowerCasePipe,
+    TitleCasePipe
+  ]
 })
 export class CopyTransformationDialogComponent implements OnInit {
   private apiEndpoint: string;

@@ -1,10 +1,20 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import { IOType } from 'hetida-flowchart';
 import { Subject } from 'rxjs';
 import { NodeSourceType } from '../adapter-http.service';
 import { NodeClickEvent } from '../node-click/node-click';
 import { Utils } from '../utils/utils';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { TreeNodeComponent } from '../tree-node/tree-node.component';
 
 export interface AdapterTreeModalData {
   nodeSourceType: NodeSourceType;
@@ -16,7 +26,16 @@ export interface AdapterTreeModalData {
   selector: 'hd-tree-node-modal',
   templateUrl: './tree-node-modal.component.html',
   styleUrls: ['./tree-node-modal.component.scss'],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    TreeNodeComponent,
+    MatDialogActions,
+    MatButton
+  ]
 })
 export class TreeNodeModalComponent implements OnInit {
   public readonly nodeClick = new Subject<NodeClickEvent>();

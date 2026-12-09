@@ -16,9 +16,9 @@ describe('OperatorChangeRevisionDialogComponent', () => {
         MatFormFieldModule,
         MatSelectModule,
         MatOptionModule,
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        OperatorChangeRevisionDialogComponent
       ],
-      declarations: [OperatorChangeRevisionDialogComponent],
       providers: [
         { provide: MatDialogRef, useValue: {} },
         {

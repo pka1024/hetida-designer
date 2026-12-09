@@ -11,12 +11,16 @@ import {
   FormBuilder,
   FormControl,
   FormGroup,
-  Validators
+  Validators,
+  ReactiveFormsModule
 } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
-  MatDialogRef
+  MatDialogRef,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
 } from '@angular/material/dialog';
 import { IO, JsonEditorComponent, JsonEditorModalData } from 'hd-wiring';
 import {
@@ -40,6 +44,21 @@ import { Operator } from 'src/app/model/operator';
 import { Connector } from 'src/app/model/connector';
 import { Constant } from 'src/app/model/constant';
 import { IOConnector } from 'src/app/model/io-connector';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { MatDivider } from '@angular/material/divider';
+import { NgStyle, LowerCasePipe } from '@angular/common';
+import { MatSelect, MatOption } from '@angular/material/select';
+import {
+  MatFormField,
+  MatError,
+  MatLabel,
+  MatSuffix
+} from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { ErrorVisualDirective } from '../../directives/error-visual.directive';
+import { NgHetidaFlowchartComponent } from '../../../libs/ng-hetida-flowchart/lib/ng-hetida-flowchart.component';
 
 export interface WorkflowIODialogData {
   workflowTransformation: WorkflowTransformation;
@@ -95,7 +114,28 @@ function ioIsConstant(io: IO | Constant): io is Constant {
   templateUrl: 'workflow-io-dialog.component.html',
   styleUrls: ['./workflow-io-dialog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    ReactiveFormsModule,
+    MatDivider,
+    NgStyle,
+    MatSelect,
+    MatOption,
+    MatFormField,
+    MatInput,
+    MatError,
+    ErrorVisualDirective,
+    MatLabel,
+    MatSuffix,
+    NgHetidaFlowchartComponent,
+    MatDialogActions,
+    MatButton,
+    LowerCasePipe
+  ]
 })
 export class WorkflowIODialogComponent implements AfterViewInit {
   ioItemForm: FormGroup;

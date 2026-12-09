@@ -8,7 +8,7 @@ export {
   HD_WIRING_CONFIG,
   WiringTheme
 } from './lib/hd-wiring-config';
-export { HdWiringModule } from './lib/hd-wiring.module';
+export { provideHdWiring } from './lib/provide-hd-wiring';
 export { JsonEditorComponent, JsonEditorModalData } from './lib/json-editor';
 export {
   ConfirmClickEvent,

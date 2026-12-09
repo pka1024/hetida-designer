@@ -21,11 +21,14 @@ import {
 } from '../../model/transformation';
 import { selectTransformationById } from '../../store/transformation/transformation.selectors';
 import { selectActiveTabItem } from 'src/app/store/tab-item/tab-item.selectors';
+import { MatIcon } from '@angular/material/icon';
+import { NgClass, LowerCasePipe } from '@angular/common';
+import { MatDivider } from '@angular/material/divider';
 @Component({
   selector: 'hd-toolbar',
   templateUrl: './toolbar.component.html',
   styleUrls: ['./toolbar.component.scss'],
-  standalone: false
+  imports: [MatIcon, NgClass, MatDivider, LowerCasePipe]
 })
 export class ToolbarComponent implements OnInit {
   public transformation: Transformation | undefined;

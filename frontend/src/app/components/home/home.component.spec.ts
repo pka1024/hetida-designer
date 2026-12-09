@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HomeComponent } from './home.component';
 import { BasicTestModule } from 'src/app/basic-test.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgHetidaFlowchartModule } from 'ng-hetida-flowchart';
 import { MonacoEditorModule } from 'ngx-monaco-editor-v2';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { RouterModule } from '@angular/router';
@@ -59,8 +58,13 @@ describe('HomeComponent', () => {
     mockConfigService = createConfigServiceMock();
 
     TestBed.configureTestingModule({
-      declarations: [
-        AppComponent,
+      imports: [
+        BasicTestModule,
+        FormsModule,
+        ReactiveFormsModule,
+        MonacoEditorModule,
+        StoreModule.forRoot(appReducers),
+        RouterModule.forRoot([]),
         HomeComponent,
         HomeTabComponent,
         ToolbarComponent,
@@ -71,16 +75,8 @@ describe('HomeComponent', () => {
         ProtocolViewerComponent,
         PopoverTransformationComponent,
         ComponentEditorComponent,
-        WorkflowEditorComponent
-      ],
-      imports: [
-        BasicTestModule,
-        FormsModule,
-        ReactiveFormsModule,
-        NgHetidaFlowchartModule,
-        MonacoEditorModule,
-        StoreModule.forRoot(appReducers),
-        RouterModule.forRoot([])
+        WorkflowEditorComponent,
+        AppComponent
       ],
       providers: [
         {

@@ -10,8 +10,11 @@ describe('ProtocolViewerComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [MatIconModule, StoreModule.forRoot(appReducers)],
-      declarations: [ProtocolViewerComponent]
+      imports: [
+        MatIconModule,
+        StoreModule.forRoot(appReducers),
+        ProtocolViewerComponent
+      ]
     }).compileComponents();
   }));
 

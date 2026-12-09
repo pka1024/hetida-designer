@@ -9,7 +9,6 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { StoreModule } from '@ngrx/store';
-import { NgHetidaFlowchartModule } from 'ng-hetida-flowchart';
 import { appReducers } from 'src/app/store/app.reducers';
 import { PopoverTransformationComponent } from './popover-transformation.component';
 import { RouterModule } from '@angular/router';
@@ -20,17 +19,16 @@ describe('PopoverTransformationComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [PopoverTransformationComponent],
       imports: [
         MatIconModule,
-        NgHetidaFlowchartModule,
         MatDividerModule,
         MatFormFieldModule,
         FormsModule,
         ReactiveFormsModule,
         MatAutocompleteModule,
         StoreModule.forRoot(appReducers),
-        RouterModule.forRoot([])
+        RouterModule.forRoot([]),
+        PopoverTransformationComponent
       ],
       providers: [provideHttpClient(withInterceptorsFromDi())]
     }).compileComponents();

@@ -7,7 +7,12 @@ import {
   Output
 } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MatSelectChange } from '@angular/material/select';
+import {
+  MatSelectChange,
+  MatSelect,
+  MatSelectTrigger,
+  MatOption
+} from '@angular/material/select';
 import { IOType } from 'hetida-flowchart';
 import {
   AdapterHttpService,
@@ -17,6 +22,9 @@ import {
 import { TreeNodeWithUiInfo } from '../node-click/node-click';
 import { Utils } from '../utils/utils';
 import { UiItemWiring } from '../wiring-dialog/wiring-dialog.component';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { NgStyle, LowerCasePipe } from '@angular/common';
+import { MatIcon } from '@angular/material/icon';
 
 export interface MetaDataWiringChangeEvent {
   metaData?: MetaData;
@@ -34,7 +42,16 @@ export interface MetadataWiringModalData {
   templateUrl: './meta-data-wiring-modal.component.html',
   styleUrls: ['./meta-data-wiring-modal.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [
+    MatFormField,
+    MatLabel,
+    MatSelect,
+    MatSelectTrigger,
+    MatOption,
+    NgStyle,
+    MatIcon,
+    LowerCasePipe
+  ]
 })
 export class MetaDataWiringModalComponent implements OnInit {
   @Output()

@@ -19,12 +19,26 @@ import { TransformationState } from 'src/app/store/transformation/transformation
 import { TabItemService } from '../../service/tab-item/tab-item.service';
 import { Transformation } from '../../model/transformation';
 import { selectTransformationById } from '../../store/transformation/transformation.selectors';
+import { MatIcon } from '@angular/material/icon';
+import { NgHetidaFlowchartComponent } from '../../../libs/ng-hetida-flowchart/lib/ng-hetida-flowchart.component';
+import { MatDivider } from '@angular/material/divider';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'hd-popover-transformation',
   templateUrl: './popover-transformation.component.html',
   styleUrls: ['./popover-transformation.component.scss'],
-  standalone: false
+  imports: [
+    MatIcon,
+    NgHetidaFlowchartComponent,
+    MatDivider,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    TitleCasePipe
+  ]
 })
 export class PopoverTransformationComponent implements OnInit {
   @HostBinding('style.top')

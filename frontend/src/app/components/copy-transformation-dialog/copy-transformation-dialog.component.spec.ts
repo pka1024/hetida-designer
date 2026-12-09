@@ -32,9 +32,10 @@ describe('CopyTransformationDialogComponent', () => {
         BasicTestModule,
         FormsModule,
         ReactiveFormsModule,
-        RouterModule.forRoot([])
+        RouterModule.forRoot([]),
+        CopyTransformationDialogComponent,
+        ErrorVisualDirective
       ],
-      declarations: [CopyTransformationDialogComponent, ErrorVisualDirective],
       providers: [
         provideMockStore(),
         { provide: MatDialogRef, useValue: {} },

@@ -16,7 +16,7 @@ describe('ErrorVisualDirective', () => {
       <input formControlName="name" matInput type="text" />
       <mat-error id="error" [hdErrorVisual]="formGroup.get('name')"></mat-error>
     </form>`,
-    standalone: false
+    imports: [ReactiveFormsModule, ErrorVisualDirective]
   })
   class TestComponent {
     @Input()
@@ -25,8 +25,7 @@ describe('ErrorVisualDirective', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [TestComponent, ErrorVisualDirective],
-      imports: [ReactiveFormsModule]
+      imports: [TestComponent]
     });
     fixture = TestBed.createComponent(TestComponent);
   });

@@ -1,6 +1,11 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatTabChangeEvent } from '@angular/material/tabs';
+import {
+  MatTabChangeEvent,
+  MatTabGroup,
+  MatTab,
+  MatTabLabel
+} from '@angular/material/tabs';
 import { createSelector, Store } from '@ngrx/store';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -25,6 +30,15 @@ import { selectAllTransformations } from 'src/app/store/transformation/transform
 import { QueryParameterService } from 'src/app/service/query-parameter/query-parameter.service';
 import { TabItemService } from 'src/app/service/tab-item/tab-item.service';
 import { NotificationService } from 'src/app/service/notifications/notification.service';
+import { MatIcon } from '@angular/material/icon';
+import { HomeTabComponent } from '../home-tab/home-tab.component';
+import { SchedulingTabComponent } from '../scheduling-tab/scheduling-tab.component';
+import { MatIconButton } from '@angular/material/button';
+import { DocumentationEditorComponent } from '../documentation-editor-dialog/documentation-editor.component';
+import { NgClass } from '@angular/common';
+import { ToolbarComponent } from '../toolbar/toolbar.component';
+import { ComponentEditorComponent } from '../component-editor/component-editor.component';
+import { WorkflowEditorComponent } from '../workflow-editor/workflow-editor.component';
 
 const HOME_TAB = 0;
 const SCHEDULING_TAB = 1;
@@ -58,7 +72,20 @@ export const selectContentViewStoreState = createSelector(
   selector: 'hd-content-view',
   templateUrl: './content-view.component.html',
   styleUrls: ['./content-view.component.scss'],
-  standalone: false
+  imports: [
+    MatTabGroup,
+    MatTab,
+    MatTabLabel,
+    MatIcon,
+    HomeTabComponent,
+    SchedulingTabComponent,
+    MatIconButton,
+    DocumentationEditorComponent,
+    NgClass,
+    ToolbarComponent,
+    ComponentEditorComponent,
+    WorkflowEditorComponent
+  ]
 })
 export class ContentViewComponent implements OnInit {
   public isComponentTransformation: typeof isComponentTransformation =

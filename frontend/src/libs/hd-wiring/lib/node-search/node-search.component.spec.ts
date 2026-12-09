@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HD_WIRING_CONFIG } from '../hd-wiring-config';
 import { NodeSearchComponent } from './node-search.component';
-import { MaterialModule } from '../material.module';
 
 describe('NodeSearchComponent', () => {
   let component: NodeSearchComponent;
@@ -9,8 +8,7 @@ describe('NodeSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MaterialModule],
-      declarations: [NodeSearchComponent],
+      imports: [NodeSearchComponent],
       providers: [
         {
           provide: HD_WIRING_CONFIG,

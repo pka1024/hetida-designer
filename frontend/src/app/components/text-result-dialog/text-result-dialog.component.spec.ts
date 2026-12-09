@@ -10,7 +10,6 @@ describe('ConfirmTextResultDialog', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [BasicTestModule],
-      declarations: [],
       providers: [
         {
           provide: MAT_DIALOG_DATA,

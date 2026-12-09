@@ -9,8 +9,7 @@ describe('ConfirmDialogComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [BasicTestModule],
-      declarations: [ConfirmDialogComponent],
+      imports: [BasicTestModule, ConfirmDialogComponent],
       providers: [
         {
           provide: MAT_DIALOG_DATA,

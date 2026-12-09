@@ -7,7 +7,7 @@ describe('NgHetidaFlowchartComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [NgHetidaFlowchartComponent]
+      imports: [NgHetidaFlowchartComponent]
     }).compileComponents();
   }));
 

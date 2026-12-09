@@ -23,8 +23,11 @@ describe('ContainingWorkflowsComponent', () => {
       { fetchContainingWorkflows: containingWorkflows }
     );
     TestBed.configureTestingModule({
-      imports: [BasicTestModule, RouterModule.forRoot([])],
-      declarations: [ContainingWorkflowsComponent],
+      imports: [
+        BasicTestModule,
+        RouterModule.forRoot([]),
+        ContainingWorkflowsComponent
+      ],
       providers: [
         provideMockStore(),
         {

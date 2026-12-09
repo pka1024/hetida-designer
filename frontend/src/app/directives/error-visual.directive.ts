@@ -1,10 +1,7 @@
 import { Directive, ElementRef, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 
-@Directive({
-  selector: '[hdErrorVisual]',
-  standalone: false
-})
+@Directive({ selector: '[hdErrorVisual]' })
 export class ErrorVisualDirective implements OnInit {
   @Input('hdErrorVisual') control: FormControl;
 

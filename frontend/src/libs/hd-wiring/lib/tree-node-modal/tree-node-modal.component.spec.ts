@@ -7,16 +7,15 @@ import {
   SourceSinkNode,
   ThingNode
 } from '../adapter-http.service';
-import { MaterialModule } from '../material.module';
 import {
   AdapterTreeModalData,
   TreeNodeModalComponent
 } from './tree-node-modal.component';
+import { TreeNodeComponent } from '../tree-node/tree-node.component';
 
 @Component({
   selector: 'hd-tree-node',
-  template: '<p>Mock Tree Node</p>',
-  standalone: false
+  template: '<p>Mock Tree Node</p>'
 })
 class MockTreeNodeComponent {
   @Input()
@@ -30,6 +29,9 @@ class MockTreeNodeComponent {
 
   @Input()
   sourcesOrSinks!: SourceSinkNode[];
+
+  @Input()
+  adapterUrl!: string;
 }
 
 describe('TreeNodeModalComponent', () => {
@@ -43,8 +45,7 @@ describe('TreeNodeModalComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [MaterialModule],
-      declarations: [TreeNodeModalComponent, MockTreeNodeComponent],
+      imports: [TreeNodeModalComponent],
       providers: [
         {
           provide: MAT_DIALOG_DATA,
@@ -52,7 +53,13 @@ describe('TreeNodeModalComponent', () => {
         },
         { provide: MatDialogRef, useValue: {} }
       ]
-    }).compileComponents();
+    })
+      // The standalone component imports the real TreeNodeComponent, swap in the mock.
+      .overrideComponent(TreeNodeModalComponent, {
+        remove: { imports: [TreeNodeComponent] },
+        add: { imports: [MockTreeNodeComponent] }
+      })
+      .compileComponents();
   }));
 
   beforeEach(() => {

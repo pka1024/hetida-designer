@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
-import { NgHetidaFlowchartModule } from 'ng-hetida-flowchart';
 import { MonacoEditorModule } from 'ngx-monaco-editor-v2';
 import { BasicTestModule } from 'src/app/basic-test.module';
 import { TabItemType } from 'src/app/model/tab-item';
 import { ComponentEditorComponent } from '../component-editor/component-editor.component';
+import { HomeTabComponent } from '../home-tab/home-tab.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
 import { WorkflowEditorComponent } from '../workflow-editor/workflow-editor.component';
 import {
@@ -21,8 +21,7 @@ import {
 
 @Component({
   selector: 'hd-home-tab',
-  template: '',
-  standalone: false
+  template: ''
 })
 class HomeStubComponent {}
 
@@ -32,25 +31,27 @@ describe('ContentViewComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [
-        ContentViewComponent,
-        ToolbarComponent,
-        ComponentEditorComponent,
-        WorkflowEditorComponent,
-        HomeStubComponent
-      ],
       imports: [
         BasicTestModule,
         FormsModule,
         MonacoEditorModule.forRoot(),
-        NgHetidaFlowchartModule,
-        RouterModule.forRoot([])
+        RouterModule.forRoot([]),
+        ContentViewComponent,
+        ToolbarComponent,
+        ComponentEditorComponent,
+        WorkflowEditorComponent
       ],
       providers: [
         provideMockStore(),
         provideHttpClient(withInterceptorsFromDi())
       ]
-    }).compileComponents();
+    })
+      // The standalone component imports the real HomeTabComponent, swap in the stub.
+      .overrideComponent(ContentViewComponent, {
+        remove: { imports: [HomeTabComponent] },
+        add: { imports: [HomeStubComponent] }
+      })
+      .compileComponents();
   }));
 
   beforeEach(() => {

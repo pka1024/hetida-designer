@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { IOType } from 'hetida-flowchart';
-import { NgHetidaFlowchartModule } from 'ng-hetida-flowchart';
 import { BasicTestModule } from 'src/app/basic-test.module';
 import { ErrorVisualDirective } from 'src/app/directives/error-visual.directive';
 import { RevisionState } from 'src/app/enums/revision-state';
@@ -19,9 +18,9 @@ describe('ComponentIODialogComponent', () => {
         BasicTestModule,
         FormsModule,
         ReactiveFormsModule,
-        NgHetidaFlowchartModule
+        ComponentIODialogComponent,
+        ErrorVisualDirective
       ],
-      declarations: [ComponentIODialogComponent, ErrorVisualDirective],
       providers: [
         { provide: MatDialogRef, useValue: {} },
         {

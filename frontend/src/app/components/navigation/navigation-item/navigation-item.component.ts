@@ -8,12 +8,14 @@ import { PopoverService } from 'src/app/service/popover/popover.service';
 import { TabItemService } from '../../../service/tab-item/tab-item.service';
 import { TransformationContextMenuComponent } from '../../transformation-context-menu/transformation-context-menu.component';
 import { Transformation } from '../../../model/transformation';
+import { MatIcon } from '@angular/material/icon';
+import { NgClass, LowerCasePipe } from '@angular/common';
 
 @Component({
   selector: 'hd-navigation-item',
   templateUrl: './navigation-item.component.html',
   styleUrls: ['./navigation-item.component.scss'],
-  standalone: false
+  imports: [MatIcon, NgClass, LowerCasePipe]
 })
 export class NavigationItemComponent {
   @Input() transformation: Transformation;

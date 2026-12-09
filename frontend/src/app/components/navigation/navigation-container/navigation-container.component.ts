@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { combineLatest, Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
@@ -11,14 +11,39 @@ import { TransformationService } from '../../../service/transformation/transform
 import { TransformationState } from '../../../store/transformation/transformation.state';
 import { selectTransformationsByCategoryAndName } from '../../../store/transformation/transformation.selectors';
 import { Transformation } from 'src/app/model/transformation';
-import { KeyValue } from '@angular/common';
+import { KeyValue, NgClass, KeyValuePipe } from '@angular/common';
 import { Utils } from '../../../utils/utils';
+import {
+  MatButtonToggleGroup,
+  MatButtonToggle
+} from '@angular/material/button-toggle';
+import { MatIcon } from '@angular/material/icon';
+import { MatIconButton } from '@angular/material/button';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { MatDivider } from '@angular/material/divider';
+import { MatFormField } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { NavigationCategoryComponent } from '../navigation-category/navigation-category.component';
 
 @Component({
   selector: 'hd-navigation-container',
   templateUrl: './navigation-container.component.html',
   styleUrls: ['./navigation-container.component.scss'],
-  standalone: false
+  imports: [
+    ReactiveFormsModule,
+    FormsModule,
+    MatButtonToggleGroup,
+    MatButtonToggle,
+    NgClass,
+    MatIcon,
+    MatIconButton,
+    MatSlideToggle,
+    MatDivider,
+    MatFormField,
+    MatInput,
+    NavigationCategoryComponent,
+    KeyValuePipe
+  ]
 })
 export class NavigationContainerComponent implements OnInit {
   constructor(

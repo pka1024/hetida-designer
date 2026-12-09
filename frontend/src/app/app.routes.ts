@@ -1,11 +1,10 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 import { AuthGuard } from './auth/auth.guard';
 import { AppComponent } from './app.component';
 
-const appRoutes: Routes = [
+export const appRoutes: Routes = [
   {
     path: 'home',
     component: HomeComponent,
@@ -19,9 +18,3 @@ const appRoutes: Routes = [
     canActivate: [AuthGuard]
   }
 ];
-
-@NgModule({
-  imports: [RouterModule.forRoot(appRoutes)],
-  exports: [RouterModule]
-})
-export class AppRoutingModule {}

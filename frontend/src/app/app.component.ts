@@ -8,12 +8,13 @@ import { LocalStorageService } from './service/local-storage/local-storage.servi
 import { AuthService } from './auth/auth.service';
 import { PlotlyService } from 'angular-plotly.js';
 import plotlyDeLocale from 'plotly.js-locales/de';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'hd-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
-  standalone: false
+  imports: [RouterOutlet]
 })
 export class AppComponent implements OnInit {
   constructor(

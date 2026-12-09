@@ -27,6 +27,11 @@ import {
   selectExecutionProtocol,
   selectExecutionProtocolLoading
 } from 'src/app/store/execution-protocol/execution-protocol.selectors';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatIcon } from '@angular/material/icon';
+import { NgTemplateOutlet, AsyncPipe, KeyValuePipe } from '@angular/common';
+import { MatDivider } from '@angular/material/divider';
+import { PlotlyComponent } from 'angular-plotly.js';
 
 export interface ExecutionResponse {
   executionId: string;
@@ -78,7 +83,15 @@ export interface RenderableFileResult {
   templateUrl: './protocol-viewer.component.html',
   styleUrls: ['./protocol-viewer.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [
+    MatProgressBar,
+    MatIcon,
+    NgTemplateOutlet,
+    MatDivider,
+    PlotlyComponent,
+    AsyncPipe,
+    KeyValuePipe
+  ]
 })
 export class ProtocolViewerComponent implements AfterViewInit, OnDestroy {
   private readonly HOST_HEIGHT_SHRINKED = '250px';

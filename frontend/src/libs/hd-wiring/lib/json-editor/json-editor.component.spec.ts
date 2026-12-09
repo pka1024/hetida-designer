@@ -3,7 +3,6 @@ import { FormsModule } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IOType } from 'hetida-flowchart';
 import { MonacoEditorModule } from 'ngx-monaco-editor-v2';
-import { MaterialModule } from '../material.module';
 import {
   JsonEditorComponent,
   JsonEditorModalData
@@ -23,15 +22,14 @@ describe('JsonEditorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [MaterialModule, FormsModule, MonacoEditorModule.forRoot()],
+      imports: [FormsModule, MonacoEditorModule.forRoot(), JsonEditorComponent],
       providers: [
         {
           provide: MAT_DIALOG_DATA,
           useValue: jsonEditorModalData
         },
         { provide: MatDialogRef, useValue: {} }
-      ],
-      declarations: [JsonEditorComponent]
+      ]
     }).compileComponents();
   }));
 

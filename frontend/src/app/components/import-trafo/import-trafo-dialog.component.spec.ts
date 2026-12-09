@@ -16,8 +16,12 @@ describe('ConfirmImportTrafoDialog', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [BasicTestModule, FormsModule, StoreModule.forRoot(appReducers)],
-      declarations: [ImportDialogComponent],
+      imports: [
+        BasicTestModule,
+        FormsModule,
+        StoreModule.forRoot(appReducers),
+        ImportDialogComponent
+      ],
       providers: [
         {
           provide: MAT_DIALOG_DATA,

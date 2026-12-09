@@ -42,6 +42,7 @@ import {
 import { TransformationService } from 'src/app/service/transformation/transformation.service';
 import { Connector } from 'src/app/model/connector';
 import { OptionalFieldsDialogComponent } from '../optional-fields-dialog/optional-fields-dialog.component';
+import { NgHetidaFlowchartComponent } from '../../../libs/ng-hetida-flowchart/lib/ng-hetida-flowchart.component';
 
 interface IdentifiableEntity {
   id: string;
@@ -56,7 +57,7 @@ export interface VertexIds {
   selector: 'hd-workflow-editor',
   templateUrl: './workflow-editor.component.html',
   styleUrls: ['./workflow-editor.component.scss'],
-  standalone: false
+  imports: [NgHetidaFlowchartComponent]
 })
 export class WorkflowEditorComponent implements OnInit {
   public flowchartConfiguration: FlowchartConfiguration | undefined = undefined;

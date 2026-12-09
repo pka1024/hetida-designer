@@ -3,7 +3,6 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Subject } from 'rxjs';
 import { TransformationType } from 'src/app/enums/transformation-type';
 import { RevisionState } from 'src/app/enums/revision-state';
-import { MaterialModule } from 'src/app/material.module';
 import {
   Transformation,
   WorkflowTransformation
@@ -37,8 +36,7 @@ describe('TransformationContextMenuComponent', () => {
     );
 
     TestBed.configureTestingModule({
-      imports: [MaterialModule, NoopAnimationsModule],
-      declarations: [TransformationContextMenuComponent],
+      imports: [NoopAnimationsModule, TransformationContextMenuComponent],
       providers: [
         {
           provide: TransformationActionService,

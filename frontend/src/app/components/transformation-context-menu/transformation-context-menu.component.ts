@@ -7,7 +7,7 @@ import {
   OnDestroy,
   ViewChild
 } from '@angular/core';
-import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
+import { MatMenu, MatMenuTrigger, MatMenuItem } from '@angular/material/menu';
 import { Subscription } from 'rxjs';
 import { RevisionState } from 'src/app/enums/revision-state';
 import { TransformationActionService } from 'src/app/service/transformation/transformation-action.service';
@@ -18,13 +18,14 @@ import {
   isWorkflowTransformation,
   Transformation
 } from '../../model/transformation';
+import { MatDivider } from '@angular/material/divider';
 
 @Component({
   selector: 'hd-transformation-context-menu',
   templateUrl: './transformation-context-menu.component.html',
   styleUrls: ['./transformation-context-menu.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [MatMenuTrigger, MatMenu, MatMenuItem, MatDivider]
 })
 export class TransformationContextMenuComponent
   implements AfterViewInit, OnDestroy

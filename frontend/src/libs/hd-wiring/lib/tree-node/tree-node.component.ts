@@ -1,6 +1,6 @@
 import { FlatTreeControl } from '@angular/cdk/tree';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { IOType } from 'hetida-flowchart';
 import { combineLatest, Observable, of } from 'rxjs';
 import { debounceTime, switchMap, tap, withLatestFrom } from 'rxjs/operators';
@@ -13,12 +13,41 @@ import {
 import { NodeClickEvent, TreeNodeWithUiInfo } from '../node-click/node-click';
 import { Utils } from '../utils/utils';
 import { ThingDataSource } from './thing-datasource';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { NodeSearchComponent } from '../node-search/node-search.component';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import {
+  CdkVirtualScrollViewport,
+  CdkFixedSizeVirtualScroll,
+  CdkVirtualForOf
+} from '@angular/cdk/scrolling';
+import { NgStyle, KeyValuePipe } from '@angular/common';
 
 @Component({
   selector: 'hd-tree-node',
   templateUrl: './tree-node.component.html',
   styleUrls: ['./tree-node.component.scss'],
-  standalone: false
+  imports: [
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatSelect,
+    MatOption,
+    MatIconButton,
+    MatIcon,
+    NodeSearchComponent,
+    MatProgressBar,
+    CdkVirtualScrollViewport,
+    CdkFixedSizeVirtualScroll,
+    CdkVirtualForOf,
+    NgStyle,
+    KeyValuePipe
+  ]
 })
 export class TreeNodeComponent implements OnInit {
   public dataSource!: ThingDataSource;

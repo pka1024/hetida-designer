@@ -18,9 +18,10 @@ describe('RenameOperatorDialogComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         MatInputModule,
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        RenameOperatorDialogComponent,
+        ErrorVisualDirective
       ],
-      declarations: [RenameOperatorDialogComponent, ErrorVisualDirective],
       providers: [
         { provide: MatDialogRef, useValue: {} },
         {

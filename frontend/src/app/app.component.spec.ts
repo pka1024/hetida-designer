@@ -23,13 +23,13 @@ describe('AppComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [AppComponent],
       imports: [
         BasicTestModule,
         FormsModule,
         ReactiveFormsModule,
         RouterModule.forRoot([]),
-        PlotlyViaWindowModule
+        PlotlyViaWindowModule,
+        AppComponent
       ],
       providers: [
         {

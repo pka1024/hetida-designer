@@ -22,8 +22,7 @@ describe('NavigationItemComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [BasicTestModule],
-      declarations: [NavigationItemComponent],
+      imports: [BasicTestModule, NavigationItemComponent],
       providers: [
         provideMockStore(),
         {

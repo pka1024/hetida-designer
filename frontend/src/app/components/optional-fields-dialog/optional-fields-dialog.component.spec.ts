@@ -11,8 +11,11 @@ describe('OptionalFieldsDialogComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, MatIconModule],
-      declarations: [OptionalFieldsDialogComponent],
+      imports: [
+        ReactiveFormsModule,
+        MatIconModule,
+        OptionalFieldsDialogComponent
+      ],
       providers: [
         provideMockStore(),
         {

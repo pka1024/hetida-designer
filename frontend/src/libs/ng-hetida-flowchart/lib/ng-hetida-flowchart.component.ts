@@ -20,8 +20,7 @@ import { NgHetidaFlowchartService } from './ng-hetida-flowchart.service';
 @Component({
   selector: 'hetida-flowchart',
   templateUrl: './ng-hetida-flowchart.component.html',
-  styleUrls: ['./ng-hetida-flowchart.component.scss'],
-  standalone: false
+  styleUrls: ['./ng-hetida-flowchart.component.scss']
 })
 export class NgHetidaFlowchartComponent implements AfterViewInit, OnChanges {
   /**

@@ -5,12 +5,28 @@ import { selectActiveTabItem } from 'src/app/store/tab-item/tab-item.selectors';
 import { Utils } from 'src/app/utils/utils';
 import { IAppState } from '../../../store/app.state';
 import { Transformation } from '../../../model/transformation';
+import {
+  MatExpansionPanel,
+  MatExpansionPanelHeader,
+  MatExpansionPanelTitle,
+  MatExpansionPanelDescription
+} from '@angular/material/expansion';
+import { NgClass, LowerCasePipe } from '@angular/common';
+import { NavigationItemComponent } from '../navigation-item/navigation-item.component';
 
 @Component({
   selector: 'hd-navigation-category',
   templateUrl: './navigation-category.component.html',
   styleUrls: ['./navigation-category.component.scss'],
-  standalone: false
+  imports: [
+    MatExpansionPanel,
+    MatExpansionPanelHeader,
+    MatExpansionPanelTitle,
+    MatExpansionPanelDescription,
+    NgClass,
+    NavigationItemComponent,
+    LowerCasePipe
+  ]
 })
 export class NavigationCategoryComponent implements OnInit {
   private _transformations: Transformation[] = [];

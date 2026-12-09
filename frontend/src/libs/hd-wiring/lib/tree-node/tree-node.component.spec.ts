@@ -12,7 +12,6 @@ import {
   ThingNode
 } from '../adapter-http.service';
 import { TreeNodeComponent } from './tree-node.component';
-import { MaterialModule } from '../material.module';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 @Component({
@@ -25,7 +24,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
       [adapterUrl]="adapterUrl"
     ></hd-tree-node>
   `,
-  standalone: false
+  imports: [TreeNodeComponent]
 })
 class TestHostComponent {
   thingNodes: ThingNode[] = [
@@ -65,12 +64,12 @@ describe('TreeNodeComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [TreeNodeComponent, TestHostComponent],
       imports: [
         FormsModule,
         ReactiveFormsModule,
-        MaterialModule,
-        NoopAnimationsModule
+        NoopAnimationsModule,
+        TreeNodeComponent,
+        TestHostComponent
       ],
       providers: [
         provideHttpClient(withInterceptorsFromDi()),

@@ -39,9 +39,7 @@ describe('NavigationContainerComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         BasicTestModule,
-        BrowserAnimationsModule
-      ],
-      declarations: [
+        BrowserAnimationsModule,
         NavigationContainerComponent,
         NavigationCategoryComponent,
         NavigationItemComponent

@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { WarningDialogComponent } from './warning-dialog.component';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { MaterialModule } from '../material.module';
 
 describe('WarningDialogComponent', () => {
   let component: WarningDialogComponent;
@@ -13,8 +12,7 @@ describe('WarningDialogComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [MaterialModule],
-      declarations: [WarningDialogComponent],
+      imports: [WarningDialogComponent],
       providers: [
         {
           provide: MAT_DIALOG_DATA,

@@ -64,7 +64,7 @@ describe('MetaDataWiringModalComponent', () => {
   // Act
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [MetaDataWiringModalComponent],
+      imports: [MetaDataWiringModalComponent],
       providers: [
         { provide: MatDialogRef, useValue: {} },
         {

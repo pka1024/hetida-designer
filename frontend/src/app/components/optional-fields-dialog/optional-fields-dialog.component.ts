@@ -1,8 +1,23 @@
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogRef,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import { Operator } from '../../model/operator';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule
+} from '@angular/forms';
 import { IOTypeOption } from 'hetida-flowchart';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { MatCheckbox } from '@angular/material/checkbox';
 
 export interface OptionalFieldsDialogData {
   operator: Operator;
@@ -14,7 +29,17 @@ export interface OptionalFieldsDialogData {
   selector: 'hd-optional-fields-dialog',
   templateUrl: './optional-fields-dialog.component.html',
   styleUrls: ['./optional-fields-dialog.component.scss'],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    ReactiveFormsModule,
+    MatCheckbox,
+    MatDialogActions,
+    MatButton
+  ]
 })
 export class OptionalFieldsDialogComponent {
   optionalFieldsForm: FormGroup;

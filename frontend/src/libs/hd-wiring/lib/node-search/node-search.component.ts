@@ -7,12 +7,27 @@ import {
 } from '../adapter-http.service';
 import { NodeClickEvent, TreeNodeWithUiInfo } from '../node-click/node-click';
 import { Utils } from '../utils/utils';
+import {
+  CdkVirtualScrollViewport,
+  CdkFixedSizeVirtualScroll,
+  CdkVirtualForOf
+} from '@angular/cdk/scrolling';
+import { NgStyle } from '@angular/common';
+import { MatIcon } from '@angular/material/icon';
+import { HighlightTextPipe } from '../highlight-text-pipe/highlight-text.pipe';
 
 @Component({
   selector: 'hd-node-search',
   templateUrl: './node-search.component.html',
   styleUrls: ['./node-search.component.scss'],
-  standalone: false
+  imports: [
+    CdkVirtualScrollViewport,
+    CdkFixedSizeVirtualScroll,
+    CdkVirtualForOf,
+    NgStyle,
+    MatIcon,
+    HighlightTextPipe
+  ]
 })
 export class NodeSearchComponent implements OnInit {
   @Input()

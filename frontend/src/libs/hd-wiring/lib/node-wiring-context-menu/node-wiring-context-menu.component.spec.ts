@@ -6,7 +6,6 @@ import { AdapterDataType } from '../adapter-http.service';
 import { TreeNodeWithUiInfo } from '../node-click/node-click';
 import { UiItemWiring } from '../wiring-dialog/wiring-dialog.component';
 import { NodeWiringContextMenuComponent } from './node-wiring-context-menu.component';
-import { MaterialModule } from '../material.module';
 
 describe('ExecutionDialogContextMenuComponent', () => {
   const mockIOItemWiring: UiItemWiring[] = [
@@ -43,8 +42,11 @@ describe('ExecutionDialogContextMenuComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [FormsModule, ReactiveFormsModule, MaterialModule],
-      declarations: [NodeWiringContextMenuComponent],
+      imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        NodeWiringContextMenuComponent
+      ],
       providers: [
         { provide: MatDialogRef, useValue: {} },
         {

@@ -8,6 +8,7 @@ import { Transformation } from 'src/app/model/transformation';
 import { TransformationHttpService } from 'src/app/service/http-service/transformation-http.service';
 import { selectHashedTransformationLookupById } from 'src/app/store/transformation/transformation.selectors';
 import { TransformationState } from 'src/app/store/transformation/transformation.state';
+import { RouterLink } from '@angular/router';
 
 interface ContainingWorkflowRow {
   id: string;
@@ -33,7 +34,7 @@ const workflowLabel = (workflow: { name: string; version_tag: string }) =>
   selector: 'hd-containing-workflows',
   templateUrl: './containing-workflows.component.html',
   styleUrls: ['./containing-workflows.component.scss'],
-  standalone: false
+  imports: [RouterLink]
 })
 export class ContainingWorkflowsComponent implements OnInit {
   @Input() transformationId: string;

@@ -5,7 +5,6 @@ import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { IOType, IOTypeOption } from 'hetida-flowchart';
 import { RevisionState } from 'src/app/enums/revision-state';
 import { TransformationType } from 'src/app/enums/transformation-type';
-import { MaterialModule } from 'src/app/material.module';
 import { Transformation } from 'src/app/model/transformation';
 import { WorkflowContent } from 'src/app/model/workflow-content';
 import { TransformationHttpService } from '../http-service/transformation-http.service';
@@ -265,7 +264,7 @@ describe('TransformationActionService', () => {
     notificationServiceSpy = jasmine.createSpy();
 
     TestBed.configureTestingModule({
-      imports: [MaterialModule, RouterModule.forRoot([])],
+      imports: [RouterModule.forRoot([])],
       providers: [
         provideMockStore(),
         {

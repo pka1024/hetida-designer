@@ -47,12 +47,29 @@ import {
   ScheduleExecutionsDialogData
 } from '../schedule-executions-dialog/schedule-executions-dialog.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatDivider } from '@angular/material/divider';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { MatInput } from '@angular/material/input';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'hd-scheduling-tab',
   templateUrl: './scheduling-tab.component.html',
   styleUrls: ['./scheduling-tab.component.scss'],
-  standalone: false
+  imports: [
+    MatButton,
+    MatIcon,
+    MatDivider,
+    MatSlideToggle,
+    ReactiveFormsModule,
+    FormsModule,
+    MatInput,
+    NgClass,
+    MatIconButton
+  ]
 })
 export class SchedulingTabComponent implements OnInit {
   @ViewChild('schedulingContent') schedulingContent!: ElementRef;

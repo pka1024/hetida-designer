@@ -17,9 +17,10 @@ describe('NavigationCategoryComponent', () => {
         MatExpansionModule,
         MatIconModule,
         StoreModule.forRoot(appReducers),
-        BrowserAnimationsModule
-      ],
-      declarations: [NavigationCategoryComponent, NavigationItemComponent]
+        BrowserAnimationsModule,
+        NavigationCategoryComponent,
+        NavigationItemComponent
+      ]
     }).compileComponents();
   }));
 

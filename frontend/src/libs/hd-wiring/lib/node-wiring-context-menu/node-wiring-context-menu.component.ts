@@ -5,13 +5,15 @@ import {
   Inject,
   Output
 } from '@angular/core';
-import { MatCheckboxChange } from '@angular/material/checkbox';
+import { MatCheckboxChange, MatCheckbox } from '@angular/material/checkbox';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IOType } from 'hetida-flowchart';
 import { AdapterHttpService } from '../adapter-http.service';
 import { TreeNodeWithUiInfo } from '../node-click/node-click';
 import { Utils } from '../utils/utils';
 import { UiItemWiring } from '../wiring-dialog';
+import { NgStyle, NgClass, LowerCasePipe } from '@angular/common';
+import { MatIcon } from '@angular/material/icon';
 
 export interface WiringChangeEvent {
   ioItemId: string;
@@ -28,7 +30,7 @@ export interface ExecutionContextMenuData {
   templateUrl: './node-wiring-context-menu.component.html',
   styleUrls: ['./node-wiring-context-menu.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [MatCheckbox, NgStyle, MatIcon, NgClass, LowerCasePipe]
 })
 export class NodeWiringContextMenuComponent {
   @Output()

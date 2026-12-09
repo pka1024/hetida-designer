@@ -20,8 +20,11 @@ describe('DocumentationEditorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [DocumentationEditorComponent],
-      imports: [FormsModule, StoreModule.forRoot(appReducers)],
+      imports: [
+        FormsModule,
+        StoreModule.forRoot(appReducers),
+        DocumentationEditorComponent
+      ],
       providers: [
         provideMockStore(),
         provideHttpClient(withInterceptorsFromDi())

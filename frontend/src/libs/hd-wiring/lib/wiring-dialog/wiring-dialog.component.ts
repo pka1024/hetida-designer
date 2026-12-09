@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgStyle, AsyncPipe, LowerCasePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -16,9 +16,16 @@ import {
   FormBuilder,
   FormGroup,
   ValidationErrors,
-  ValidatorFn
+  ValidatorFn,
+  ReactiveFormsModule
 } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import { IOType, IOTypeOption } from 'hetida-flowchart';
 import moment, { Moment } from 'moment';
 import { combineLatest, Observable, of, Subject, Subscription } from 'rxjs';
@@ -58,6 +65,21 @@ import {
 import { OptionalMembers, Utils } from '../utils/utils';
 import { WarningDialogComponent } from '../warning-dialog/warning-dialog.component';
 import { NotificationService } from 'src/app/service/notifications/notification.service';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import {
+  MatError,
+  MatFormField,
+  MatLabel,
+  MatSuffix,
+  MatHint
+} from '@angular/material/form-field';
+import { MatDivider } from '@angular/material/divider';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatInput } from '@angular/material/input';
+import { OwlDateTimeModule } from '@danielmoncada/angular-datetime-picker';
 
 export interface ExecutionDialogData {
   title: string;
@@ -150,7 +172,30 @@ type SourcesSinksHash = { [id: string]: SourceSinkNode | ThingNode };
   styleUrls: ['./wiring-dialog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DatePipe],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    ReactiveFormsModule,
+    MatButton,
+    MatError,
+    MatDivider,
+    NgStyle,
+    MatSlideToggle,
+    MatFormField,
+    MatLabel,
+    MatSelect,
+    MatOption,
+    MatInput,
+    MatSuffix,
+    MatHint,
+    OwlDateTimeModule,
+    MatDialogActions,
+    AsyncPipe,
+    LowerCasePipe
+  ]
 })
 export class WiringDialogComponent implements OnInit {
   @Input()

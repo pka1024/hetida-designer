@@ -15,6 +15,8 @@ import { selectTransformationById } from 'src/app/store/transformation/transform
 import { TransformationState } from 'src/app/store/transformation/transformation.state';
 import { Utils } from 'src/app/utils/utils';
 import { MarkdownService } from '../../service/documentation/markdown.service';
+import { MatButton } from '@angular/material/button';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 const INITIAL_DOCUMENTATION_TEMPLATE = `
 # New Component/Workflow
@@ -30,7 +32,7 @@ const INITIAL_DOCUMENTATION_TEMPLATE = `
   templateUrl: './documentation-editor.component.html',
   styleUrls: ['./documentation-editor.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false
+  imports: [MatButton, ReactiveFormsModule, FormsModule]
 })
 export class DocumentationEditorComponent implements OnInit {
   public markdown = '';

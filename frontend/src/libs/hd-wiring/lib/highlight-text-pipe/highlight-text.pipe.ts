@@ -2,10 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Utils } from '../utils/utils';
 
-@Pipe({
-  name: 'highlightText',
-  standalone: false
-})
+@Pipe({ name: 'highlightText' })
 export class HighlightTextPipe implements PipeTransform {
   /**
    * The search text is entered by the user and therefore must not be

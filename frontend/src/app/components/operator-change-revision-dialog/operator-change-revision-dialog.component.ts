@@ -1,6 +1,16 @@
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogRef,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import { Transformation } from 'src/app/model/transformation';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatSelect, MatOption } from '@angular/material/select';
+import { MatButton } from '@angular/material/button';
 
 export interface OperatorChangeRevisionDialogData {
   revisions: Transformation[];
@@ -10,7 +20,17 @@ export interface OperatorChangeRevisionDialogData {
   selector: 'hd-operator-change-revision-dialog',
   templateUrl: './operator-change-revision-dialog.component.html',
   styleUrls: ['./operator-change-revision-dialog.component.scss'],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    CdkScrollable,
+    MatDialogContent,
+    MatFormField,
+    MatLabel,
+    MatSelect,
+    MatOption,
+    MatDialogActions,
+    MatButton
+  ]
 })
 export class OperatorChangeRevisionDialogComponent {
   public selectedRevision: Transformation | null = null;

@@ -7,7 +7,7 @@ describe('AuthCallbackComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AuthCallbackComponent]
+      imports: [AuthCallbackComponent]
     });
     fixture = TestBed.createComponent(AuthCallbackComponent);
     component = fixture.componentInstance;

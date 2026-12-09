@@ -15,11 +15,14 @@ import { TransformationState } from 'src/app/store/transformation/transformation
 import { Utils } from 'src/app/utils/utils';
 import { TabItemService } from '../../service/tab-item/tab-item.service';
 import { TransformationContextMenuComponent } from '../transformation-context-menu/transformation-context-menu.component';
+import { MatIcon } from '@angular/material/icon';
+import { NgClass, AsyncPipe } from '@angular/common';
+import { ImportTrafosButtonComponent } from '../import-trafo/import-trafos-button.component';
 @Component({
   selector: 'hd-home-tab',
   templateUrl: './home-tab.component.html',
   styleUrls: ['./home-tab.component.scss'],
-  standalone: false
+  imports: [MatIcon, NgClass, ImportTrafosButtonComponent, AsyncPipe]
 })
 export class HomeTabComponent implements OnInit {
   constructor(

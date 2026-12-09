@@ -19,12 +19,15 @@ import { TransformationState } from 'src/app/store/transformation/transformation
 import { Store } from '@ngrx/store';
 import { selectTransformationById } from 'src/app/store/transformation/transformation.selectors';
 import { TabItemService } from 'src/app/service/tab-item/tab-item.service';
+import { NgClass } from '@angular/common';
+import { EditorComponent } from 'ngx-monaco-editor-v2';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'hd-component-editor',
   templateUrl: './component-editor.component.html',
   styleUrls: ['./component-editor.component.scss'],
-  standalone: false
+  imports: [NgClass, EditorComponent, ReactiveFormsModule, FormsModule]
 })
 export class ComponentEditorComponent implements OnInit, OnDestroy {
   @ViewChild('monacoEditor', { static: false }) monacoEditorComponent: any;

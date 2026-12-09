@@ -10,7 +10,13 @@ import {
   ViewChild,
   ViewContainerRef
 } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import { IOType } from 'hetida-flowchart';
 import {
   EditorComponent,
@@ -19,6 +25,12 @@ import {
 import { ConfigService } from '../config.service';
 import { WiringTheme } from '../hd-wiring-config';
 import { Utils } from '../utils/utils';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { MatError } from '@angular/material/form-field';
+import { LowerCasePipe } from '@angular/common';
 
 export interface JsonEditorModalData {
   dataType?: IOType;
@@ -38,7 +50,19 @@ enum MonacoEditorThemes {
   selector: 'hd-json-editor',
   templateUrl: './json-editor.component.html',
   styleUrls: ['./json-editor.component.scss'],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    ReactiveFormsModule,
+    FormsModule,
+    MatDialogActions,
+    MatError,
+    MatButton,
+    LowerCasePipe
+  ]
 })
 export class JsonEditorComponent implements OnInit, AfterViewInit {
   @ViewChild('monacoEditorContainer', { read: ViewContainerRef })

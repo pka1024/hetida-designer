@@ -1,5 +1,11 @@
 import { Component, DestroyRef, inject, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogRef,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
 import { finalize } from 'rxjs/operators';
 import { ScheduleHttpService } from '../../service/http-service/schedule-http.service';
 import { Schedule } from '../../model/schedule';
@@ -11,6 +17,23 @@ import { TextResultDialogService } from 'src/app/service/text-result-service/tex
 import { TestWiring } from 'hd-wiring';
 import { ScheduledJobState } from 'src/app/enums/scheduled-Job-state';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatIcon } from '@angular/material/icon';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import {
+  MatTable,
+  MatColumnDef,
+  MatHeaderCellDef,
+  MatHeaderCell,
+  MatCellDef,
+  MatCell,
+  MatHeaderRowDef,
+  MatHeaderRow,
+  MatRowDef,
+  MatRow
+} from '@angular/material/table';
+import { NgClass, DatePipe } from '@angular/common';
 
 export interface ScheduleExecution {
   id: string;
@@ -44,7 +67,28 @@ export interface ScheduleExecutionsDialogData {
   selector: 'hd-schedule-executions-dialog',
   templateUrl: './schedule-executions-dialog.component.html',
   styleUrls: ['./schedule-executions-dialog.component.scss'],
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIcon,
+    MatIconButton,
+    CdkScrollable,
+    MatDialogContent,
+    MatProgressSpinner,
+    MatButton,
+    MatTable,
+    MatColumnDef,
+    MatHeaderCellDef,
+    MatHeaderCell,
+    MatCellDef,
+    MatCell,
+    NgClass,
+    MatHeaderRowDef,
+    MatHeaderRow,
+    MatRowDef,
+    MatRow,
+    MatDialogActions,
+    DatePipe
+  ]
 })
 export class ScheduleExecutionsDialogComponent implements OnInit {
   executions: ScheduleExecution[] = [];

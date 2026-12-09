@@ -18,11 +18,11 @@ describe('ComponentEditorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ComponentEditorComponent],
       imports: [
         FormsModule,
         MonacoEditorModule.forRoot(),
-        StoreModule.forRoot(appReducers)
+        StoreModule.forRoot(appReducers),
+        ComponentEditorComponent
       ],
       providers: [
         provideHttpClient(withInterceptorsFromDi()),

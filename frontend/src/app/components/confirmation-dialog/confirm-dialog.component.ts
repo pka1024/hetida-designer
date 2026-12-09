@@ -1,5 +1,17 @@
 import { Component, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  MatDialogRef,
+  MAT_DIALOG_DATA,
+  MatDialogTitle,
+  MatDialogContent,
+  MatDialogActions
+} from '@angular/material/dialog';
+import { MatIconButton, MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { LowerCasePipe } from '@angular/common';
 
 export interface CheckboxOption {
   label: string;
@@ -22,7 +34,19 @@ export interface ConfirmDialogResult {
 @Component({
   selector: 'hd-confirm-dialog-modal',
   templateUrl: 'confirm-dialog.component.html',
-  standalone: false
+  imports: [
+    MatDialogTitle,
+    MatIconButton,
+    MatIcon,
+    CdkScrollable,
+    MatDialogContent,
+    MatCheckbox,
+    ReactiveFormsModule,
+    FormsModule,
+    MatDialogActions,
+    MatButton,
+    LowerCasePipe
+  ]
 })
 export class ConfirmDialogComponent {
   constructor(

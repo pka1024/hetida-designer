@@ -20,7 +20,6 @@ import {
   AdapterHttpService,
   SourceSinkNode
 } from '../adapter-http.service';
-import { MaterialModule } from '../material.module';
 import { NodeClickEvent } from '../node-click/node-click';
 import { WiringChangeEvent } from '../node-wiring-context-menu';
 import {
@@ -101,13 +100,12 @@ describe('WiringDialogComponent', () => {
     mockMatDialog = jasmine.createSpyObj<MatDialog>('MatDialog', ['open']);
 
     TestBed.configureTestingModule({
-      declarations: [WiringDialogComponent],
       imports: [
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        MaterialModule,
-        NoopAnimationsModule
+        NoopAnimationsModule,
+        WiringDialogComponent
       ],
       providers: [
         {
