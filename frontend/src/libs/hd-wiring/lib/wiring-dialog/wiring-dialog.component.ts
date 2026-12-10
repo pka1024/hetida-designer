@@ -96,6 +96,7 @@ export interface UiItemWiring {
   ioItemName: string;
   ioItemId: string;
   rawValue?: string | null | undefined;
+  uriValue?: string | null | undefined;
   nodeId?: string | null | undefined;
   nodeName: string | null;
   nodePath?: string | null;
@@ -238,6 +239,14 @@ export class WiringDialogComponent implements OnInit {
   private readonly SOURCE_TYPE: SourceType = 'INPUT_WIRING';
   private readonly SINK_TYPE: SourceType = 'OUTPUT_WIRING';
 
+  private readonly URI_ADAPTER_ID: string = 'uri';
+  private readonly URI_ADAPTER: Adapter = {
+    id: this.URI_ADAPTER_ID,
+    internalUrl: '',
+    name: 'Specify URI',
+    url: ''
+  };
+
   constructor(
     @Optional()
     @Inject(MAT_DIALOG_DATA)
@@ -292,7 +301,7 @@ export class WiringDialogComponent implements OnInit {
   private _loadWiring(standardWiring: TestWiring | undefined): void {
     // A form still being built from a previous wiring must not replace this one.
     this._loadWiringSubscription?.unsubscribe();
-    this._loadWiringSubscription = of(this.adapterList)
+    this._loadWiringSubscription = of([this.URI_ADAPTER, ...this.adapterList])
       .pipe(
         tap(availableAdapters => {
           this._availableAdapters = availableAdapters;
@@ -308,6 +317,27 @@ export class WiringDialogComponent implements OnInit {
             SourceSinkNode | ThingNode | null
           >[] = wirings
             .filter(wiring => wiring.ref_id_type !== 'THINGNODE')
+            .filter(wiring => {
+              // If 'wiring.uri' is not null or undefined on loading,
+              // it falls back to 'Specify URI' as a selected adapter and reset the wiring.
+              if (Utils.isNullOrUndefined(wiring.uri)) {
+                return true;
+              }
+              // Reset the wiring to 'Specify URI'.
+              wiring.adapter_id = this.URI_ADAPTER_ID;
+              delete wiring.filters;
+              delete wiring.ref_id;
+              delete wiring.ref_id_type;
+              delete wiring.ref_key;
+              delete wiring.type;
+              if (
+                'use_default_value' in wiring &&
+                Utils.isDefined(wiring.use_default_value)
+              ) {
+                delete wiring.use_default_value;
+              }
+              return false;
+            })
             .filter(
               wiring =>
                 wiring.adapter_id !==
@@ -348,7 +378,7 @@ export class WiringDialogComponent implements OnInit {
               Utils.assert(
                 wiringRefId,
                 'a wiring must have a ref_id after initialization'
-              ); // TODO make ref_id non optional ?
+              );
               switch (wiring.ref_id_type) {
                 case 'SOURCE':
                   getSourceSink$ = this.adapterHttpService.getOneSource(
@@ -496,6 +526,7 @@ export class WiringDialogComponent implements OnInit {
     // Runs for every input or output ones.
     let nodeId: string | null = null;
     let manualValue: string | null = null;
+    let uriValue: string | null = null;
     let timestampFrom: Moment | null = null;
     let timestampTo: Moment | null = null;
     let timestampRangeQuery: string | null = null;
@@ -510,20 +541,22 @@ export class WiringDialogComponent implements OnInit {
         ? AdapterHttpService.MANUAL_INPUT_ADAPTER_ID
         : null;
     let useDefaultValue: boolean = ioItem.type === IOTypeOption.OPTIONAL;
+
     if (inputOrOutputWiring) {
       nodeId = inputOrOutputWiring.ref_id ?? null;
       adapterId = inputOrOutputWiring.adapter_id ?? null;
+      uriValue = inputOrOutputWiring.uri ?? null;
 
       // Save adapterId for input and output to reset textFilters on adapterId change.
       if (sourceType === 'INPUT_WIRING') {
-        this._saveAdapterIdInput = adapterId;
+        this._saveAdapterIdInput = adapterId ?? '';
       } else {
-        this._saveAdapterIdOutput = adapterId;
+        this._saveAdapterIdOutput = adapterId ?? '';
       }
-
       if (
         inputOrOutputWiring.adapter_id !==
-        AdapterHttpService.MANUAL_INPUT_ADAPTER_ID
+          AdapterHttpService.MANUAL_INPUT_ADAPTER_ID &&
+        inputOrOutputWiring.adapter_id !== this.URI_ADAPTER_ID
       ) {
         // prettier-ignore
         nodeName = Utils.isDefined(nodeId)
@@ -630,6 +663,7 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
       ioItemName: ioItem.name,
       ioItemId: ioItem.id,
       rawValue: manualValue,
+      uriValue,
       nodeId,
       nodeName,
       nodePath,
@@ -656,6 +690,10 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
       ...wiringUi,
       rawValue: this.formBuilder.control({
         value: manualValue,
+        disabled: useDefaultValue
+      }),
+      uriValue: this.formBuilder.control({
+        value: uriValue,
         disabled: useDefaultValue
       }),
       adapterId: this.formBuilder.control({
@@ -697,15 +735,25 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
   ): void {
     if (
       Utils.isNullOrUndefined(adapterId) ||
+      adapterId === this.URI_ADAPTER_ID ||
       adapterId === 'drop' ||
       adapterId === 'plot'
     ) {
       this._getControlOrFail(formGroup, 'displayName').disable();
     }
-
     this._getControlOrFail(formGroup, 'displayName').setValidators(
       this._nodeIdValidation(formGroup)
     );
+
+    if (adapterId !== this.URI_ADAPTER_ID) {
+      this._getControlOrFail(formGroup, 'uriValue').disable();
+    } else {
+      this._getControlOrFail(formGroup, 'rawValue').disable();
+    }
+    this._getControlOrFail(formGroup, 'uriValue').setValidators(
+      this._uriValidation(formGroup)
+    );
+
     if (sourceType === 'INPUT_WIRING') {
       this._getControlOrFail(formGroup, 'rawValue').setValidators(
         this._inputTypeCheckIfAny(ioItem.type, ioItem.data_type, formGroup)
@@ -745,6 +793,7 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
 
     this._getControlOrFail(formGroup, 'adapterId').valueChanges.subscribe(
       changedAdapterId => {
+        this._getControlOrFail(formGroup, 'uriValue').reset();
         this._getControlOrFail(formGroup, 'nodeId').reset();
         this._getControlOrFail(formGroup, 'nodeName').reset();
         this._getControlOrFail(formGroup, 'nodePath').reset();
@@ -796,13 +845,14 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
         });
 
         // Remove textFilters only on 'adapter list' change from
-        // any current selected adapter to 'manual input'.
+        // any current selected adapter to 'manual input' and 'Specify URI'.
         // Separated for input and output by the sourceType.
         if (sourceType === 'INPUT_WIRING') {
           if (
             this._saveAdapterIdInput !== changedAdapterId &&
             this._saveAdapterIdInput !==
-              AdapterHttpService.MANUAL_INPUT_ADAPTER_ID
+              AdapterHttpService.MANUAL_INPUT_ADAPTER_ID &&
+            this._saveAdapterIdInput !== this.URI_ADAPTER_ID
           ) {
             (
               this._getControlOrFail(formGroup, 'textFilters') as FormArray
@@ -813,7 +863,8 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
           if (
             this._saveAdapterIdOutput !== changedAdapterId &&
             this._saveAdapterIdOutput !==
-              AdapterHttpService.MANUAL_INPUT_ADAPTER_ID
+              AdapterHttpService.MANUAL_INPUT_ADAPTER_ID &&
+            this._saveAdapterIdOutput !== this.URI_ADAPTER_ID
           ) {
             (
               this._getControlOrFail(formGroup, 'textFilters') as FormArray
@@ -827,7 +878,11 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
             null,
             null
           ]);
-        } else if (changedAdapterId === 'drop' || changedAdapterId === 'plot') {
+        } else if (
+          changedAdapterId === 'drop' ||
+          changedAdapterId === 'plot' ||
+          changedAdapterId === this.URI_ADAPTER_ID
+        ) {
           this._getControlOrFail(formGroup, 'rawValue').reset();
           this._getControlOrFail(formGroup, 'timestampRange').reset([
             null,
@@ -843,12 +898,21 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
 
         if (
           Utils.isNullOrUndefined(changedAdapterId) ||
+          changedAdapterId === this.URI_ADAPTER_ID ||
           changedAdapterId === 'drop' ||
           changedAdapterId === 'plot'
         ) {
           this._getControlOrFail(formGroup, 'displayName').disable();
         } else {
           this._getControlOrFail(formGroup, 'displayName').enable();
+        }
+
+        if (changedAdapterId === this.URI_ADAPTER_ID) {
+          this._getControlOrFail(formGroup, 'uriValue').enable();
+          this._getControlOrFail(formGroup, 'rawValue').disable();
+        } else {
+          this._getControlOrFail(formGroup, 'uriValue').disable();
+          this._getControlOrFail(formGroup, 'rawValue').enable();
         }
       }
     );
@@ -972,11 +1036,6 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
       // If no adapter is chosen, do not validate nodeId which is relevant on adapter is available.
       if (!this._parameterHasAdapter(fromGroup)) {
         return validationErrorOrNull;
-      }
-
-      const adapterId = fromGroup.get('adapterId')?.value;
-      if (adapterId === 'drop' || adapterId === 'plot') {
-        return null;
       }
 
       if (Utils.isNullOrUndefined(control.value)) {
@@ -1105,6 +1164,34 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
 
       if (!isControlValueOptionalAndNull) {
         validationErrorOrNull = this._ioItemTypeValidation(ioItemType, control);
+      }
+
+      return validationErrorOrNull;
+    };
+  }
+
+  private _uriValidation(fromGroup: FormGroup): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      let validationErrorOrNull: ValidationErrors | null = null;
+      const controlValue = control.value as string | null | undefined;
+
+      const adapterId = fromGroup.get('adapterId')?.value;
+      if (adapterId !== this.URI_ADAPTER_ID) {
+        return null;
+      }
+
+      // Check if controlValue is null or undefined or a empty string.
+      if (
+        Utils.isNullOrUndefined(controlValue) ||
+        Utils.string.isEmpty(controlValue)
+      ) {
+        validationErrorOrNull = {
+          invalidUri: {
+            value: control.value
+          },
+          message: 'please enter a URI'
+        };
+        return validationErrorOrNull;
       }
 
       return validationErrorOrNull;
@@ -1455,9 +1542,9 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
         this._getControlOrFail(inputControl, 'timestampRangeQuery').reset();
       }
     });
-
     this.inputFormArray.markAllAsTouched();
     this.outputFormArray.markAllAsTouched();
+
     if (this.inputFormArray.invalid || this.outputFormArray.invalid) {
       return;
     }
@@ -1536,6 +1623,14 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
           filters[filterKey] = filterValue ?? '';
         }
 
+        // Use this special input wiring, if an URI was defined.
+        if (Utils.isDefined(uiWiring.uriValue)) {
+          return {
+            uri: uiWiring.uriValue,
+            workflow_input_name: uiWiring.ioItemName
+          };
+        }
+
         return {
           workflow_input_name: uiWiring.ioItemName,
           adapter_id: uiWiring.adapterId,
@@ -1572,6 +1667,15 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
           const filterValue = textFilter[`value_${filterKey}`];
           filters[filterKey] = filterValue ?? '';
         }
+
+        // Use this special output wiring, if an URI was defined.
+        if (Utils.isDefined(uiWiring.uriValue)) {
+          return {
+            uri: uiWiring.uriValue,
+            workflow_output_name: uiWiring.ioItemName
+          };
+        }
+
         return {
           workflow_output_name: uiWiring.ioItemName,
           adapter_id: uiWiring.adapterId,
@@ -1858,6 +1962,7 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
     }
     return (
       adapterId.value !== AdapterHttpService.MANUAL_INPUT_ADAPTER_ID &&
+      adapterId.value !== this.URI_ADAPTER_ID &&
       adapterId.value !== 'drop' &&
       adapterId.value !== 'plot'
     );
@@ -1908,7 +2013,10 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
                 : JSON.stringify(foundAttribute, null, 4)
             );
           } else {
-            // TODO display a warning, because in importedJson are missing input fields.
+            // Display a warning, because in importedJson are missing input fields.
+            this.notificationService.error(
+              'JSON is missing some input fields.'
+            );
           }
 
           this._getControlOrFail(inputControl, 'rawValue').markAllAsTouched();
@@ -1926,7 +2034,7 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
       fileReader.readAsText(uploadedFile);
     }
 
-    // remove uploaded data from input element
+    // Remove uploaded data from input element,
     // otherwise files with same name will don´t uploaded again.
     jSONInput.value = '';
   }
@@ -1959,6 +2067,7 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
     this._getControlOrFail(inputControl, 'refIdType').reset(null);
     this._getControlOrFail(inputControl, 'rawValue').reset(null);
     this._getControlOrFail(inputControl, 'metaDataKey').reset(null);
+    this._getControlOrFail(inputControl, 'uriValue').reset();
     this._getControlOrFail(inputControl, 'nodeId').reset(null);
     this._getControlOrFail(inputControl, 'nodeName').reset(null);
     this._getControlOrFail(inputControl, 'nodePath').reset(null);
@@ -1975,6 +2084,7 @@ ${this._timestampRangeQueryDelimiter}${tmpInputWiring.filters.timestampTo}`;
   public _clearOutput(outputControl: AbstractControl): void {
     this._getControlOrFail(outputControl, 'refIdType').reset(null);
     this._getControlOrFail(outputControl, 'metaDataKey').reset(null);
+    this._getControlOrFail(outputControl, 'uriValue').reset();
     this._getControlOrFail(outputControl, 'nodeId').reset(null);
     this._getControlOrFail(outputControl, 'nodeName').reset(null);
     this._getControlOrFail(outputControl, 'nodePath').reset(null);
