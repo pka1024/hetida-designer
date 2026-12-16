@@ -19,7 +19,6 @@ export type NotificationMessagePart = string | { icon: string };
   selector: 'hd-notification-message',
   templateUrl: './notification-message.component.html',
   styleUrls: ['./notification-message.component.scss'],
-  standalone: true,
   imports: [MatIcon, MatSnackBarLabel]
 })
 export class NotificationMessageComponent {

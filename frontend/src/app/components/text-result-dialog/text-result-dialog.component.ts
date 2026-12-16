@@ -23,7 +23,6 @@ interface DialogData {
   selector: 'app-result-dialog',
   templateUrl: './text-result-dialog.component.html',
   styleUrls: ['./text-result-dialog.component.scss'],
-  standalone: true,
   imports: [
     MatDialogContent,
     MatDialogActions,
