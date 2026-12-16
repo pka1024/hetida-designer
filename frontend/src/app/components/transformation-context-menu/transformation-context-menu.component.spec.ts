@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { Subject } from 'rxjs';
 import { TransformationType } from 'src/app/enums/transformation-type';
 import { RevisionState } from 'src/app/enums/revision-state';
@@ -36,8 +36,12 @@ describe('TransformationContextMenuComponent', () => {
     );
 
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TransformationContextMenuComponent],
+      imports: [TransformationContextMenuComponent],
       providers: [
+        {
+          provide: MATERIAL_ANIMATIONS,
+          useValue: { animationsDisabled: true }
+        },
         {
           provide: TransformationActionService,
           useValue: transformationActionService

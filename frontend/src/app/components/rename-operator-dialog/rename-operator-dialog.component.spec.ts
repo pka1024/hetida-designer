@@ -3,7 +3,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ErrorVisualDirective } from 'src/app/directives/error-visual.directive';
 import { RenameOperatorDialogComponent } from './rename-operator-dialog.component';
 
@@ -18,7 +17,6 @@ describe('RenameOperatorDialogComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         MatInputModule,
-        BrowserAnimationsModule,
         RenameOperatorDialogComponent,
         ErrorVisualDirective
       ],

@@ -5,7 +5,7 @@ import {
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { StoreModule } from '@ngrx/store';
-import { MonacoEditorModule } from 'ngx-monaco-editor-v2';
+import { EditorComponent, MonacoEditorModule } from 'ngx-monaco-editor-v2';
 import { appReducers } from 'src/app/store/app.reducers';
 import { ComponentEditorComponent } from './component-editor.component';
 import { TabItemService } from 'src/app/service/tab-item/tab-item.service';
@@ -35,6 +35,8 @@ describe('ComponentEditorComponent', () => {
   }));
 
   beforeEach(() => {
+    // Monaco is not part of the test assets, so prevent the editor from loading it.
+    spyOn(EditorComponent.prototype, 'ngAfterViewInit');
     fixture = TestBed.createComponent(ComponentEditorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

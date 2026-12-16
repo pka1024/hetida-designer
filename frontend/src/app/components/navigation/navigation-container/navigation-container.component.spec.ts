@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 import { BasicTestModule } from 'src/app/basic-test.module';
@@ -39,7 +38,6 @@ describe('NavigationContainerComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         BasicTestModule,
-        BrowserAnimationsModule,
         NavigationContainerComponent,
         NavigationCategoryComponent,
         NavigationItemComponent

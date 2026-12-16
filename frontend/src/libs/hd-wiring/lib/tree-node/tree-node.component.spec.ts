@@ -6,20 +6,13 @@ import {
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {
-  AdapterDataType,
-  SourceSinkNode,
-  ThingNode
-} from '../adapter-http.service';
 import { TreeNodeComponent } from './tree-node.component';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 
 @Component({
   selector: 'hd-test-host-component',
   template: `
     <hd-tree-node
-      [thingNodes]="thingNodes"
-      [sourcesOrSinks]="sourcesOrSinks"
       [nodeSourceType]="nodeSourceType"
       [adapterUrl]="adapterUrl"
     ></hd-tree-node>
@@ -27,31 +20,6 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
   imports: [TreeNodeComponent]
 })
 class TestHostComponent {
-  thingNodes: ThingNode[] = [
-    {
-      id: '1',
-      name: 'test',
-      parentId: null,
-      description: 'test description'
-    },
-    {
-      id: '2',
-      name: 'child',
-      parentId: '1',
-      description: 'test description'
-    }
-  ];
-  sourcesOrSinks: SourceSinkNode[] = [
-    {
-      id: 'a',
-      name: 'leaf1',
-      thingNodeId: '1',
-      visible: true,
-      type: AdapterDataType.STRING,
-      path: 'test/path'
-    }
-  ];
-
   nodeSourceType = 'SOURCE';
   adapterUrl = 'https://dummy.de';
 
@@ -67,11 +35,14 @@ describe('TreeNodeComponent', () => {
       imports: [
         FormsModule,
         ReactiveFormsModule,
-        NoopAnimationsModule,
         TreeNodeComponent,
         TestHostComponent
       ],
       providers: [
+        {
+          provide: MATERIAL_ANIMATIONS,
+          useValue: { animationsDisabled: true }
+        },
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
       ]

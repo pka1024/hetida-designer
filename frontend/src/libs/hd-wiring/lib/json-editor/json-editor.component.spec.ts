@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IOType } from 'hetida-flowchart';
-import { MonacoEditorModule } from 'ngx-monaco-editor-v2';
+import { EditorComponent, MonacoEditorModule } from 'ngx-monaco-editor-v2';
 import {
   JsonEditorComponent,
   JsonEditorModalData
@@ -33,10 +33,18 @@ describe('JsonEditorComponent', () => {
     }).compileComponents();
   }));
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    // Monaco is not part of the test assets, so prevent the editor from loading it.
+    // The editor is created asynchronously, wait for it so the spy is still active.
+    const editorCreated = new Promise<void>(resolve => {
+      spyOn(EditorComponent.prototype, 'ngAfterViewInit').and.callFake(() =>
+        resolve()
+      );
+    });
     fixture = TestBed.createComponent(JsonEditorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    await editorCreated;
   });
 
   it('should create', () => {

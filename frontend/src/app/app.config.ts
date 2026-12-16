@@ -16,10 +16,6 @@ import {
   MatDialogRef
 } from '@angular/material/dialog';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
-import {
-  ANIMATION_MODULE_TYPE,
-  provideNoopAnimations
-} from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
@@ -124,12 +120,6 @@ export const appConfig: ApplicationConfig = {
       provide: HD_WIRING_CONFIG,
       useExisting: WiringConfigService // Use the service instance itself
     },
-    // The app has always run with the no-op animation driver (previously
-    // pulled in by HdWiringModule), with Material told it is 'BrowserAnimations'.
-    provideNoopAnimations(),
-    // Fix for Frozen Progress bar animation, in an *ngIf condition.
-    // https://github.com/angular/components/issues/11453#issuecomment-466038415
-    { provide: ANIMATION_MODULE_TYPE, useValue: 'BrowserAnimations' },
     provideHttpClient(withInterceptorsFromDi())
   ]
 };

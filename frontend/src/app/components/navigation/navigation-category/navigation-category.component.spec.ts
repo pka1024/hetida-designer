@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { StoreModule } from '@ngrx/store';
 import { appReducers } from 'src/app/store/app.reducers';
 import { NavigationItemComponent } from '../navigation-item/navigation-item.component';
@@ -17,7 +16,6 @@ describe('NavigationCategoryComponent', () => {
         MatExpansionModule,
         MatIconModule,
         StoreModule.forRoot(appReducers),
-        BrowserAnimationsModule,
         NavigationCategoryComponent,
         NavigationItemComponent
       ]

@@ -9,7 +9,8 @@ module.exports = function (config) {
       require('karma-jasmine'),
       require('karma-chrome-launcher'),
       require('karma-jasmine-html-reporter'),
-      require('karma-coverage-istanbul-reporter')
+      require('karma-coverage-istanbul-reporter'),
+      require('./karma-media-middleware')
     ],
     client: {
       clearContext: false // leave Jasmine Spec Runner output visible in browser
@@ -33,6 +34,7 @@ module.exports = function (config) {
         flags: ['--disable-search-engine-choice-screen']
       }
     },
-    files: ['../node_modules/plotly.js/dist/plotly.min.js']
+    files: ['../node_modules/plotly.js/dist/plotly.min.js'],
+    beforeMiddleware: ['media-url-rewrite']
   });
 };

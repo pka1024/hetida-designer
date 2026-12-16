@@ -6,12 +6,12 @@ import {
 import { Component, EventEmitter } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
   MatDialogRef
 } from '@angular/material/dialog';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { IOType, IOTypeOption } from 'hetida-flowchart';
 import { of } from 'rxjs';
 import {
@@ -104,10 +104,13 @@ describe('WiringDialogComponent', () => {
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
-        NoopAnimationsModule,
         WiringDialogComponent
       ],
       providers: [
+        {
+          provide: MATERIAL_ANIMATIONS,
+          useValue: { animationsDisabled: true }
+        },
         {
           provide: AdapterHttpService,
           useValue: mockAdapterService

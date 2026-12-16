@@ -7,6 +7,7 @@ import { BasicTestModule } from 'src/app/basic-test.module';
 import { TabItemType } from 'src/app/model/tab-item';
 import { ComponentEditorComponent } from '../component-editor/component-editor.component';
 import { HomeTabComponent } from '../home-tab/home-tab.component';
+import { SchedulingTabComponent } from '../scheduling-tab/scheduling-tab.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
 import { WorkflowEditorComponent } from '../workflow-editor/workflow-editor.component';
 import {
@@ -24,6 +25,12 @@ import {
   template: ''
 })
 class HomeStubComponent {}
+
+@Component({
+  selector: 'hd-scheduling-tab',
+  template: ''
+})
+class SchedulingTabStubComponent {}
 
 describe('ContentViewComponent', () => {
   let component: ContentViewComponent;
@@ -46,10 +53,10 @@ describe('ContentViewComponent', () => {
         provideHttpClient(withInterceptorsFromDi())
       ]
     })
-      // The standalone component imports the real HomeTabComponent, swap in the stub.
+      // The standalone component imports the real tab components, swap in the stubs.
       .overrideComponent(ContentViewComponent, {
-        remove: { imports: [HomeTabComponent] },
-        add: { imports: [HomeStubComponent] }
+        remove: { imports: [HomeTabComponent, SchedulingTabComponent] },
+        add: { imports: [HomeStubComponent, SchedulingTabStubComponent] }
       })
       .compileComponents();
   }));

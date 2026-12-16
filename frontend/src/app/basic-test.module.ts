@@ -1,6 +1,6 @@
 import { Injectable, NgModule } from '@angular/core';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { MatIconRegistry } from '@angular/material/icon';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Observable, of } from 'rxjs';
 
 @Injectable()
@@ -78,9 +78,8 @@ export class FakeMatIconRegistry extends MatIconRegistry {
 }
 
 @NgModule({
-  imports: [NoopAnimationsModule],
-  exports: [NoopAnimationsModule],
   providers: [
+    { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } },
     {
       provide: MatIconRegistry,
       useClass: FakeMatIconRegistry
